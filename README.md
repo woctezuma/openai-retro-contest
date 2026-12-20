@@ -43,6 +43,22 @@ repository. `simple-agent/simple-agent.py` is self-contained: it runs inside
 the `openai/retro-agent` Docker image (see `simple-agent/simple-agent.docker`)
 and connects to a remote environment over `gym_remote`.
 
+# Usage
+
+Run either agent on a specific game and state with the configurable entry
+point:
+
+```bash
+python main.py --agent heuristic --game SonicTheHedgehog-Genesis \
+  --state GreenHillZone.Act1 --steps 1000 --log scores.csv
+```
+
+Use `--agent random` for the random baseline and `--no-display` to disable
+rendering. The heuristic agent holds Sonic's jump and right buttons. The
+optional `--log` argument writes an `episode,reward,steps` CSV file, including
+the final episode when the step limit is reached before the environment ends.
+Running the agents requires the emulator and game ROMs described above.
+
 # References
 
 * [Contest](https://contest.openai.com/)

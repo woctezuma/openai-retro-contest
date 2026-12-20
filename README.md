@@ -15,6 +15,34 @@
 
 My entry for OpenAI Retro Contest.
 
+# Setup
+
+The emulator dependency (`gym-retro`) ships prebuilt wheels only for
+Python 3.6-3.8 and requires game ROMs, which are not included in this
+repository. It is therefore skipped on newer Python versions (see
+`requirements.txt`).
+
+The test suite uses a fake environment and runs on any Python version,
+without the emulator or ROMs:
+
+```bash
+python -m pip install pytest
+pytest tests.py
+```
+
+To run the agents themselves on Python 3.6-3.8:
+
+```bash
+python -m pip install -r requirements.txt
+python random_agent.py
+```
+
+`random-agent-contest.py` and `simple-agent-local.py` additionally require
+the `retro_contest` package from the archived OpenAI Retro Contest
+repository. `simple-agent/simple-agent.py` is self-contained: it runs inside
+the `openai/retro-agent` Docker image (see `simple-agent/simple-agent.docker`)
+and connects to a remote environment over `gym_remote`.
+
 # References
 
 * [Contest](https://contest.openai.com/)

@@ -1,14 +1,11 @@
 from retro_contest.local import make
 
+from random_agent import run
+
 
 def main():
     env = make(game='SonicTheHedgehog-Genesis', state='LabyrinthZone.Act1')
-    _ = env.reset()
-    while True:
-        _, _, done, _ = env.step(env.action_space.sample())
-        env.render()
-        if done:
-            _ = env.reset()
+    run(env=env, num_steps=None)
 
 
 if __name__ == '__main__':
